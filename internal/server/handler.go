@@ -204,12 +204,12 @@ func NewHandler(cfg Config) *Handler {
 	// 15001 搜索配额软冷却（见 tool_search.go）。
 	h.mux.HandleFunc("POST /v1/tools/search", h.withAuth(h.toolSearch))
 	h.mux.HandleFunc("GET /v1/models", h.withAuth(h.models))
-	// 语音能力：上游 agenttool/asr 与 v2/audio/speech 的反代（见 audio.go）。
-	h.mux.HandleFunc("POST /v1/audio/transcriptions", h.withAuth(h.transcriptions))
-	h.mux.HandleFunc("POST /v1/audio/speech", h.withAuth(h.speech))
 	// 联网搜索：把上游 agenttool 结果包成 Anthropic Messages 形态，供 dsh 的
 	// web-search-deepseek provider 直接接入（见 search.go）。
 	h.mux.HandleFunc("POST "+searchMessagesPath, h.withAuth(h.searchMessages))
+	// 语音能力：上游 agenttool/asr 与 v2/audio/speech 的反代（见 audio.go）。
+	h.mux.HandleFunc("POST /v1/audio/transcriptions", h.withAuth(h.transcriptions))
+	h.mux.HandleFunc("POST /v1/audio/speech", h.withAuth(h.speech))
 	h.mux.HandleFunc("GET /status", h.withAuth(h.status))
 	h.mux.HandleFunc("GET /v1/stats", h.withAuth(h.stats))
 	h.mux.HandleFunc("POST /v1/stats/reset", h.withAuth(h.statsReset))
